@@ -1,0 +1,132 @@
+/* Universal AI Voice Bridge Styles */
+
+#uavb-floating-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    height: 50px;
+    background-color: #2e2e2e;
+    color: white;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    /* Default State: Compact (Icon Only) */
+    width: 50px;
+    padding: 0;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid #444;
+    /* Smooth Transition for Expansion */
+    transition: width 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28),
+        padding 0.4s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Hover State: Expanded */
+#uavb-floating-btn:hover {
+    width: max-content;
+    min-width: 50px;
+    background-color: #3e3e3e;
+    padding: 0 20px 0 15px;
+    /* Add padding for text */
+    justify-content: flex-start;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+#uavb-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    /* Prevent icon shrinking */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#uavb-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+
+#uavb-status-text {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    margin-left: 0;
+    width: 0;
+    /* Text fade-in animation */
+    transition: opacity 0.3s ease 0.1s, margin 0.3s ease;
+    pointer-events: none;
+}
+
+#uavb-floating-btn:hover #uavb-status-text {
+    opacity: 1;
+    margin-left: 10px;
+    width: auto;
+}
+
+/* Recording State */
+#uavb-floating-btn.recording {
+    background-color: #ef4444;
+    /* Red-500 */
+    border-color: #f87171;
+    animation: pulse 1.5s infinite;
+}
+
+#uavb-floating-btn.recording:hover {
+    /* Keep width expansion on hover even when recording */
+    background-color: #dc2626;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+/* Error State */
+#uavb-floating-btn.error {
+    background-color: #b91c1c;
+    /* Dark Red */
+    border-color: #991b1b;
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-5px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(5px);
+    }
+}

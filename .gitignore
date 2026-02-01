@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+
+# Extension builds (if any)
+*.crx
+*.pem
+
+# Editor directories
+.idea/
+.vscode/

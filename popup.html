@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Universal AI Voice Bridge</title>
+    <style>
+        body {
+            width: 320px;
+            padding: 15px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafb;
+            color: #1f2937;
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #111827;
+        }
+        .mode-select {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            background-color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            text-align: center;
+        }
+        .mode-btn.active {
+            background-color: #3b82f6; /* Blue-500 */
+            color: white;
+            border-color: #3b82f6;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-family: inherit;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        .label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: block;
+        }
+        #save-btn {
+            width: 100%;
+            padding: 8px;
+            background-color: #10b981; /* Emerald-500 */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        #save-btn:hover {
+            background-color: #059669;
+        }
+        .footer {
+            margin-top: 10px;
+            font-size: 11px;
+            color: #6b7280;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2>Universal AI Voice Bridge</h2>
+    
+    <label class="label">Operation Mode</label>
+    <div class="mode-select">
+        <div class="mode-btn active" data-mode="attach">Attach Only</div>
+        <div class="mode-btn" data-mode="combo">Combo Injection</div>
+    </div>
+
+    <div id="combo-settings" style="display: none;">
+        <label class="label">Injection Prompt (Optional)</label>
+        <textarea id="prompt-area" placeholder="e.g. Please summarize this audio..."></textarea>
+    </div>
+
+    <button id="save-btn">Save Settings</button>
+    
+    <div class="footer" id="status-msg"></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
