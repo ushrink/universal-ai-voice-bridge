@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "Universal AI Voice Bridge",
-    "version": "2.12",
+    "version": "2.13",
     "description": "Bridge your voice directly to ChatGPT, Claude, and Gemini as audio files.",
     "icons": {
         "16": "icons/icon16.png",
@@ -10,7 +10,6 @@
     },
     "permissions": [
         "activeTab",
-        "scripting",
         "storage"
     ],
     "host_permissions": [
